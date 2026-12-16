@@ -5,7 +5,9 @@ import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Entity
 @Table(name = "developers")
@@ -148,6 +150,13 @@ public class Developer {
         this.skills.add(skill);
     }
 
+    public void setSkills(List<Skill> skills) {
+        this.skills = new ArrayList<>();
+        if (skills != null) {
+            this.skills.addAll(skills);
+        }
+    }
+
 
     public String getLinkedInURL() {
         return linkedInURL;
@@ -202,6 +211,25 @@ public class Developer {
     }
 
     public int getActiveProjectCount() {
-        return projectsOwned.size();
+        // Count each project only once, whether the developer owns it or is a member.
+        Set<Long> projectIds = new HashSet<>();
+
+        if (projectsOwned != null) {
+            for (Project project : projectsOwned) {
+                if (project.getProjectId() != null) {
+                    projectIds.add(project.getProjectId());
+                }
+            }
+        }
+
+        if (projectsEnrolled != null) {
+            for (ProjectMember member : projectsEnrolled) {
+                if (member.getProject() != null && member.getProject().getProjectId() != null) {
+                    projectIds.add(member.getProject().getProjectId());
+                }
+            }
+        }
+
+        return projectIds.size();
     }
 }

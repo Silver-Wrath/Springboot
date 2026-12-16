@@ -1,0 +1,188 @@
+{
+  "info": {
+    "name": "DevConnect Lab 01 - Group A",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "devId", "value": "1" },
+    { "key": "projectId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Developer",
+      "item": [
+        {
+          "name": "Create developer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/v1/developers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Asha Rao\",\n  \"email\": \"asha@example.com\",\n  \"phoneNumber\": \"+919876543210\",\n  \"bio\": \"Backend developer\",\n  \"githubUrl\": \"https://github.com/asha\",\n  \"linkedInUrl\": \"https://linkedin.com/in/asha\",\n  \"yearsOfExperience\": 2.5,\n  \"skillIds\": [1, 2]\n}"
+            }
+          }
+        },
+        {
+          "name": "Create duplicate developer (expect 409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/v1/developers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Other Person\",\n  \"email\": \"asha@example.com\",\n  \"phoneNumber\": \"+919876543299\",\n  \"bio\": \"Duplicate email\",\n  \"yearsOfExperience\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "List developers",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/developers" }
+        },
+        {
+          "name": "Get developer by id",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/developers/{{devId}}" }
+        },
+        {
+          "name": "Get unknown developer (expect 404)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/developers/999" }
+        },
+        {
+          "name": "Search developers by skill (match)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/developers/search?skill=Java" }
+        },
+        {
+          "name": "Search developers by skill (no match)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/developers/search?skill=Cobol" }
+        },
+        {
+          "name": "Full update developer (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/v1/developers/{{devId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Asha R.\",\n  \"email\": \"asha@example.com\",\n  \"phoneNumber\": \"+919876543210\",\n  \"bio\": \"Backend developer, updated\",\n  \"githubUrl\": \"https://github.com/asha\",\n  \"linkedInUrl\": \"https://linkedin.com/in/asha\",\n  \"yearsOfExperience\": 3,\n  \"skillIds\": [2, 3]\n}"
+            }
+          }
+        },
+        {
+          "name": "Partial update developer (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/v1/developers/{{devId}}",
+            "body": { "mode": "raw", "raw": "{\n  \"bio\": \"Only the bio changes\"\n}" }
+          }
+        },
+        {
+          "name": "Partial update with duplicate email (expect 409)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/v1/developers/{{devId}}",
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"ravi@example.com\"\n}" }
+          }
+        },
+        {
+          "name": "Update with unknown skill (expect 404)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/v1/developers/{{devId}}",
+            "body": { "mode": "raw", "raw": "{\n  \"skillIds\": [99]\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Project",
+      "item": [
+        {
+          "name": "Create project",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/v1/projects",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectTitle\": \"DevConnect\",\n  \"description\": \"Developer networking API\",\n  \"ownerId\": 1,\n  \"githubUrl\": \"https://github.com/asha/devconnect\",\n  \"techStackIds\": [1, 2, 4]\n}"
+            }
+          }
+        },
+        {
+          "name": "Create project with unknown owner (expect 404)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/v1/projects",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectTitle\": \"Bad\",\n  \"description\": \"Unknown owner\",\n  \"ownerId\": 999\n}"
+            }
+          }
+        },
+        {
+          "name": "List projects",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/projects" }
+        },
+        {
+          "name": "Get project by id",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/projects/{{projectId}}" }
+        },
+        {
+          "name": "Get unknown project (expect 404)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/projects/999" }
+        },
+        {
+          "name": "Search projects by skill (match)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/projects/search?skill=Java" }
+        },
+        {
+          "name": "Search projects by skill (no match)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/projects/search?skill=Cobol" }
+        },
+        {
+          "name": "Projects by developer",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/projects/developers/{{devId}}" }
+        },
+        {
+          "name": "Projects by unknown developer (expect 404)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/projects/developers/999" }
+        },
+        {
+          "name": "Full update project (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectTitle\": \"DevConnect v2\",\n  \"description\": \"Updated description\",\n  \"ownerId\": 1,\n  \"githubUrl\": \"https://github.com/asha/devconnect\",\n  \"techStackIds\": [2, 3]\n}"
+            }
+          }
+        },
+        {
+          "name": "Partial update project (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}",
+            "body": { "mode": "raw", "raw": "{\n  \"projectTitle\": \"Only the title changes\"\n}" }
+          }
+        },
+        {
+          "name": "Partial update with unknown owner (expect 404)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}",
+            "body": { "mode": "raw", "raw": "{\n  \"ownerId\": 999\n}" }
+          }
+        }
+      ]
+    }
+  ]
+}
